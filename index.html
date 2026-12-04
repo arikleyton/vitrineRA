@@ -2,81 +2,159 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <title>Vitrine de RA - Acervo Interativo em Realidade Aumentada</title>
-
-    <!-- Bibliotecas externas -->
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-    <!-- Arquivos locais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitrineRA - Acervo Interativo em Realidade Aumentada</title>
     <link rel="stylesheet" href="./style.css" />
-    <script src="./script.js"></script>
   </head>
+  <body class="page-home">
+    <header class="hero">
+      <h1>VitrineRA</h1>
+      <p class="subtitle">Acervo Interativo em Realidade Aumentada</p>
+      <p class="description">
+        Explore modelos 3D criados pelos estudantes diretamente no navegador do seu celular.
+        Selecione um objeto abaixo, libere a câmera e aponte para o marcador correspondente
+        para visualizar, girar e ampliar o modelo em tempo real.
+      </p>
+    </header>
 
-  <body>
-    <div id="loading-overlay">
-      <div class="spinner"></div>
-      <span>Carregando modelo 3D...</span>
-    </div>
+    <main class="container">
+      <section class="gallery">
+        <!-- Objeto 01 -->
+        <a href="./modelos/objeto01/pagina01.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto01/imagem01.jpg" alt="Objeto 01" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 01</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-    <a-scene
-      mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 1;"
-      color-space="sRGB"
-      renderer="colorManagement: true, physicallyCorrectLights"
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-    >
-      <a-light type="ambient" intensity="1.2"></a-light>
-      <a-light type="directional" position="1 2 2" intensity="0.8"></a-light>
+        <!-- Objeto 02 -->
+        <a href="./modelos/objeto02/pagina02.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto02/imagem02.jpg" alt="Objeto 02" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 02</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+        <!-- Objeto 03 -->
+        <a href="./modelos/objeto03/pagina03.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto03/imagem03.jpg" alt="Objeto 03" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 03</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-      <!-- =========================================================
-           LISTA DE MARCADORES E MODELOS           
-           ========================================================= -->
+        <!-- Objeto 04 -->
+        <a href="./modelos/objeto04/pagina04.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto04/imagem04.jpg" alt="Objeto 04" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 04</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-      <!-- Marcador 0 (Exemplo do Professor) -->
-      <a-entity mindar-image-target="targetIndex: 0">
-        <a-entity
-          lazy-load-model="src: ./modelos/objeto00/peixe.glb"
-          position="0 0 0"
-          rotation="0 0 0"
-          scale="0.5 0.5 0.5"
-          animation-mixer
-          ar-gesture-handler
-        ></a-entity>
-      </a-entity>
+        <!-- Objeto 05 -->
+        <a href="./modelos/objeto05/pagina05.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto05/imagem05.jpg" alt="Objeto 05" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 05</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-      <!-- Marcador 1 (Aluno 1) -->
-    <!-- 
-      <a-entity mindar-image-target="targetIndex: 1">
-        <a-entity
-          lazy-load-model="src: ./modelos/objeto01/aluno01.glb"
-          position="0 0 0"
-          rotation="0 0 0"
-          scale="0.5 0.5 0.5"
-          animation-mixer
-          ar-gesture-handler
-        ></a-entity>
-      </a-entity>
-    -->
+        <!-- Objeto 06 -->
+        <a href="./modelos/objeto06/pagina06.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto06/imagem06.jpg" alt="Objeto 06" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 06</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-      <!-- Marcador 2 (Aluno 2) -->
-    <!-- 
-      <a-entity mindar-image-target="targetIndex: 2">
-        <a-entity
-          lazy-load-model="src: ./modelos/objeto02/aluno02.glb"
-          position="0 0 0"
-          rotation="0 0 0"
-          scale="0.5 0.5 0.5"
-          animation-mixer
-          ar-gesture-handler
-        ></a-entity>
-      </a-entity>
-    -->
+        <!-- Objeto 07 -->
+        <a href="./modelos/objeto07/pagina07.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto07/imagem07.jpg" alt="Objeto 07" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 07</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
 
-    </a-scene>
+        <!-- Objeto 08 -->
+        <a href="./modelos/objeto08/pagina08.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto08/imagem08.jpg" alt="Objeto 08" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 08</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
+
+        <!-- Objeto 09 -->
+        <a href="./modelos/objeto09/pagina09.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto09/imagem09.jpg" alt="Objeto 09" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 09</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
+
+        <!-- Objeto 10 -->
+        <a href="./modelos/objeto10/pagina10.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto10/imagem10.jpg" alt="Objeto 10" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 10</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
+
+        <!-- Objeto 11 -->
+        <a href="./modelos/objeto11/pagina11.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto11/imagem11.jpg" alt="Objeto 11" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 11</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
+
+        <!-- Objeto 12 -->
+        <a href="./modelos/objeto12/pagina12.html" class="card">
+          <div class="card-img">
+            <img src="./modelos/objeto12/imagem12.jpg" alt="Objeto 12" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-info">
+            <h2>Objeto 12</h2>
+            <span>Abrir em RA</span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Projeto VitrineRA • WebAR com A-Frame e MindAR</p>
+    </footer>
   </body>
 </html>

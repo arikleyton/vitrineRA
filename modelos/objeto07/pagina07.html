@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Objeto 02 - VitrineRA</title>
+
+    <!-- Bibliotecas externas -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <!-- Arquivos da raiz (dois níveis acima) -->
+    <link rel="stylesheet" href="../../style.css" />
+    <script src="../../script.js"></script>
+  </head>
+
+  <body class="page-ar">
+    <!-- Botão para retornar à Home Page -->
+    <a href="../../index.html" class="btn-voltar">← Voltar à Galeria</a>
+
+    <!-- Aviso de carregamento -->
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <span>Carregando modelo 3D...</span>
+    </div>
+
+    <!-- Cena RA lendo o targets.mind e o .glb desta própria pasta -->
+    <a-scene
+      mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 1;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-light type="ambient" intensity="1.2"></a-light>
+      <a-light type="directional" position="1 2 2" intensity="0.8"></a-light>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-entity
+          lazy-load-model="src: ./objeto01.glb"
+          position="0 0 0"
+          rotation="0 0 0"
+          scale="0.5 0.5 0.5"
+          animation-mixer
+          ar-gesture-handler
+        ></a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
