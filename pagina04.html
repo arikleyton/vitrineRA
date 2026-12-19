@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Objeto 04 - Câmera Antiga - VitrineRA</title>
+
+    <!-- Bibliotecas externas -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+    <!-- Arquivos da raiz (dois níveis acima) -->
+    <link rel="stylesheet" href="../../style.css" />
+    <script src="../../script.js"></script>
+
+    <!-- Efeito "salto pra fora da tela" (estilo Pokémon GO) - só desta página -->
+    <script>
+      AFRAME.registerComponent('salto-pokemon', {
+        schema: {
+          frente: { type: 'number', default: 0.3 },   // o quanto sai da tela em direção ao celular
+          altura: { type: 'number', default: -0.42 },  // altura final do objeto
+          escala: { type: 'number', default: 0.15 }  // tamanho final (antes era 0.13)
+        },
+        init: function () {
+          const el = this.el, d = this.data, alvo = el.parentEl;
+          const anel = document.querySelector('#anel-salto');
+          let carregado = false;
+          const pular = () => {
+            el.removeAttribute('animation__flutuar');
+            el.object3D.scale.set(0.001, 0.001, 0.001);
+            el.object3D.position.set(0, -0.45, 0);
+            el.setAttribute('animation__subir', {
+              property: 'position', to: `0 ${d.altura} ${d.frente}`,
+              dur: 900, easing: 'easeOutBack'
+            });
+            el.setAttribute('animation__crescer', {
+              property: 'scale', to: `${d.escala} ${d.escala} ${d.escala}`,
+              dur: 1100, easing: 'easeOutElastic'
+            });
+            if (anel) {
+              anel.setAttribute('animation__anel', { property: 'scale', from: '0.1 0.1 0.1', to: '1.6 1.6 1.6', dur: 700, easing: 'easeOutQuad' });
+              anel.setAttribute('animation__sumir', { property: 'material.opacity', from: 0.9, to: 0, dur: 700, easing: 'easeInQuad' });
+            }
+          };
+          el.addEventListener('animationcomplete__subir', () => {
+            el.setAttribute('animation__flutuar', {
+              property: 'position', from: `0 ${d.altura} ${d.frente}`, to: `0 ${d.altura + 0.05} ${d.frente}`,
+              dur: 1400, dir: 'alternate', loop: true, easing: 'easeInOutSine'
+            });
+          });
+          el.addEventListener('model-loaded', () => { carregado = true; pular(); });
+          alvo.addEventListener('targetFound', () => { if (carregado) pular(); });
+        }
+      });
+    </script>
+  </head>
+
+  <body class="page-ar">
+    <!-- Botão para retornar à Home Page -->
+    <a href="../../index.html" class="btn-voltar">← Voltar à Galeria</a>
+
+    <!-- Aviso de carregamento -->
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <span>Carregando modelo 3D...</span>
+    </div>
+
+    <!-- Cena RA lendo o targets.mind e o .glb desta própria pasta -->
+    <a-scene
+      mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 1;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-light type="ambient" intensity="1.2"></a-light>
+      <a-light type="directional" position="1 2 2" intensity="0.8"></a-light>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        <!-- Anel de luz que aparece quando o objeto salta -->
+        <a-ring id="anel-salto" radius-inner="0.28" radius-outer="0.34" position="0 0 0.01"
+                scale="0.001 0.001 0.001" material="color: #ffd54a; shader: flat; transparent: true; opacity: 0"></a-ring>
+        <a-entity
+          lazy-load-model="src: ./objeto04.glb"
+          position="0 -0.45 0"
+          rotation="0 -30 0"
+          scale="0.13 0.13 0.13"
+          animation-mixer
+          ar-gesture-handler
+          salto-pokemon
+        ></a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
